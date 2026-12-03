@@ -11,14 +11,14 @@
 
     <!-- Favicon menggunakan gambar dari folder gallery -->
     <link rel="icon" type="image/x-icon" href="gallery/logo.ico" />
-    <link rel="apple-touch-icon" href="gallery/logo.ico" />
+    <link rel="apple-touch-icon" href="gallery/apple-touch-icon.png" />
 
     <meta
       name="description"
       content="A little story, a lifetime of love. You are invited to our wedding."
     />
     <meta name="theme-color" content="#FBE8A6" />
-    <!-- Link-preview tags (WhatsApp, iMessage, etc.). Replace with your own text, and add og:image with a public photo URL. -->
+    <!-- Link-preview tags (WhatsApp, iMessage, etc.). og:image must be a public JPG/PNG URL, 1200x630. -->
     <meta property="og:title" content="Putri &amp; Yoga Wedding" />
     <meta
       property="og:description"
@@ -27,8 +27,14 @@
     <meta property="og:type" content="website" />
     <meta
       property="og:image"
-      content="https://putriandyoga.github.io/picture/preview.webp"
+      content="https://putriandyoga.github.io/picture/preview.jpg"
     />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta
+      property="og:image:alt"
+      content="Illustration of Putri and Yoga, The Wedding of Putri &amp; Yoga, 17 January 2027"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -120,18 +126,6 @@
         <symbol id="sunface" viewBox="-60 -60 120 120">
           <circle r="27" fill="#F6C945" stroke="#D9A441" stroke-width="3" />
         </symbol>
-        <!-- <symbol id="sunface" viewBox="-60 -60 120 120">
-          <circle r="27" fill="#F6C945" stroke="#D9A441" stroke-width="3" />
-          <circle cx="-12" cy="6" r="4.5" fill="#F5C6A5" opacity=".9" />
-          <circle cx="12" cy="6" r="4.5" fill="#F5C6A5" opacity=".9" />
-          <path
-            d="M-12 -3q3-4 6 0M6 -3q3-4 6 0M-7 8q7 7 14 0"
-            fill="none"
-            stroke="#76543A"
-            stroke-width="2.2"
-            stroke-linecap="round"
-          />
-        </symbol> -->
       </defs>
     </svg>
 
@@ -164,7 +158,6 @@
         <button class="btn" id="openBtn" type="button">Open Invitation</button>
       </div>
     </div>
-    <!-- Menu (simple + unobtrusive) -->
 
     <main id="main">
       <!-- =====================================================================
@@ -219,13 +212,8 @@
           <svg class="ic spin"><use href="#sf" /></svg>
         </div>
 
-        <!-- <div class="sticky s1 reveal">Our sweetest chapter.</div> -->
         <div class="wrap">
           <span class="kicker reveal">How We Got Here</span>
-          <!-- <h2 class="h2 words" data-words>How Our Story Bloomed</h2> -->
-          <!-- <p class="lead words" data-words>
-            From a wrong turn on campus to our wedding day.
-          </p> -->
           <div class="timeline" id="timeline"></div>
         </div>
       </section>
@@ -288,7 +276,6 @@
 
                 <div class="detail-row venue-row">
                   <div class="detail-col wide">
-                    <!-- <span class="label">Venue</span> -->
                     <b data-bind="venue.name">[VENUE NAME]</b>
                     <span class="addr" data-bind="venue.address"
                       >[FULL VENUE ADDRESS]</span
@@ -305,7 +292,6 @@
                 <span class="write">Love grows here.</span>
               </p>
             </div>
-            <!-- <div class="sticky s2">Forever &amp;<br />Always.</div> -->
           </div>
         </div>
       </section>
@@ -324,7 +310,6 @@
           <svg class="ic"><use href="#dz" /></svg>
         </div>
         <div class="wrap">
-          <!-- <span class="kicker reveal">tick tock, sunshine</span> -->
           <h2 class="h2 words" data-words>Counting Down to Our Forever</h2>
           <div class="cd-grid" id="cdGrid" role="timer" aria-live="off">
             <div class="cd-card" style="--fd: 0s">
@@ -348,6 +333,16 @@
               ><span class="label">Seconds</span>
             </div>
           </div>
+          <div class="cal-wrap reveal">
+            <a
+              class="btn"
+              id="calBtn"
+              href="#"
+              target="_blank"
+              rel="noopener"
+              >Save to Calendar</a
+            >
+          </div>
           <div class="cd-done" id="cdDone" hidden>
             <h3>The day has finally come</h3>
             <p>
@@ -359,10 +354,6 @@
       </section>
 
       <!-- =====================================================================
-     SECTION 6 — GALLERY
-     ===================================================================== -->
-
-      <!-- =====================================================================
      SECTION 7 — LOCATION (postcard)
      ===================================================================== -->
       <section class="sec scallop location" id="location">
@@ -370,43 +361,9 @@
         <div class="cluster br sm" data-cluster></div>
         <div class="wrap">
           <span class="kicker reveal">Wish you were here</span>
-          <!-- <h2 class="h2 words" data-words>Celebrating Our Next Chapter</h2>  -->
-          <!-- <h2 class="h2 words" data-words>Wish you were here</h2> -->
           <div class="postcard reveal">
-            <!-- <div class="stamp">
-              <div class="stamp-in">
-                <svg class="ic"><use href="#pin" /></svg
-                ><small>Made with love.</small><em>Venue</em>
-              </div>
-            </div> -->
-            <!-- <svg class="postmark" viewBox="0 0 100 100" aria-hidden="true">
-              <circle
-                cx="50"
-                cy="50"
-                r="44"
-                fill="none"
-                stroke="#76543A"
-                stroke-width="3"
-              />
-              <circle
-                cx="50"
-                cy="50"
-                r="34"
-                fill="none"
-                stroke="#76543A"
-                stroke-width="1.5"
-                stroke-dasharray="3 4"
-              />
-              <path
-                d="M8 40q42 -12 84 0M8 60q42 -12 84 0"
-                fill="none"
-                stroke="#76543A"
-                stroke-width="2"
-              />
-            </svg> -->
             <div class="pc-in paper">
               <div class="pc-msg">
-                <!-- <div class="hand">Where we will be</div> -->
                 <h3 data-bind="venue.name">[VENUE NAME]</h3>
                 <p data-bind="venue.address">[FULL VENUE ADDRESS]</p>
                 <a
@@ -505,10 +462,8 @@
       <section class="sec scallop rsvp" id="rsvp">
         <div class="cluster tr sm" data-cluster></div>
         <div class="cluster bl sm" data-cluster></div>
-        <div class="sticky s3 reveal">Love grows here.</div>
         <div class="wrap">
           <span class="kicker reveal">Will you celebrate with us?</span>
-          <!-- <h2 class="h2 words" data-words>Will you celebrate with us?</h2> -->
 
           <div class="rsvp-card reveal">
             <span class="tape"></span>
@@ -595,7 +550,7 @@
                 </div>
               </div>
 
-              <!-- Wishes (optional) -->
+              <!-- Wishes (required) -->
               <div class="field" style="width: 100%">
                 <label for="gWishes">Wishes &amp; prayers</label>
                 <textarea
@@ -684,7 +639,6 @@
         <div class="cluster br sm" data-cluster></div>
         <div class="wrap">
           <span class="h2 kicker reveal">A little note about gifts</span>
-          <!-- <h2 class="h2 words" data-words>A little note about gifts</h2> -->
           <p class="lead words" data-words>
             Your presence is already the greatest gift. If you would still like
             to give something as a token of love, here is how:
@@ -694,7 +648,6 @@
           <div class="gift-grid multi" id="giftGrid">
             <!-- Kartu 1: Bank Transfer -->
             <article class="gift-card reveal">
-              <!-- <span class="label">Bank transfer</span> -->
               <div class="bank">MANDIRI</div>
               <span class="acc">310020447523</span>
               <div class="holder">a.n. Putri Nabella</div>
@@ -703,9 +656,8 @@
               </button>
             </article>
 
-            <!-- Kartu 2: E-Wallet -->
+            <!-- Kartu 2: Bank Transfer -->
             <article class="gift-card reveal">
-              <!-- <span class="label">Bank transfer</span> -->
               <div class="bank">BSI</div>
               <span class="acc">7285928097</span>
               <div class="holder">a.n. Muhammad Yoga Adha Pratama</div>
@@ -774,44 +726,6 @@
     <button class="to-top" id="toTop" type="button" aria-label="Back to top">
       <svg class="ic"><use href="#sf" /></svg><span class="arrow">↑</span>
     </button>
-
-    <!-- Gallery lightbox -->
-    <div
-      id="lightbox"
-      role="dialog"
-      aria-modal="true"
-      aria-label="Photo viewer"
-    >
-      <button
-        class="lb-btn lb-close"
-        id="lbClose"
-        type="button"
-        aria-label="Close photo"
-      >
-        ✕
-      </button>
-      <button
-        class="lb-btn lb-prev"
-        id="lbPrev"
-        type="button"
-        aria-label="Previous photo"
-      >
-        ‹
-      </button>
-      <button
-        class="lb-btn lb-next"
-        id="lbNext"
-        type="button"
-        aria-label="Next photo"
-      >
-        ›
-      </button>
-      <figure class="lb-fig">
-        <img id="lbImg" alt="" />
-        <figcaption id="lbCap"></figcaption>
-        <span class="lb-count" id="lbCount"></span>
-      </figure>
-    </div>
 
     <script src="script.js" defer></script>
   </body>

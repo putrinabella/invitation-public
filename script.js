@@ -24,10 +24,11 @@ const CONFIG = {
   weddingDate: ISO format WITH the timezone offset (+08:00 = WITA, Central Indonesia).
   Used for the countdown and for the date shown on the card.
   timeZone: the IANA zone of the venue, so every guest sees the same calendar date. */
-  weddingDate: "2027-01-17T10:00:00+08:00", // ← PLACEHOLDER DATE, replace it
+  weddingDate: "2027-01-17T07:00:00+08:00", // Akad Nikah start: the countdown ends here
+  eventEnd: "2027-01-17T12:00:00+08:00", // end time used for "Save to Calendar"
   timeZone: "Asia/Makassar",
-  ceremonyTime: "07:00 AM", // shown on the card
-  receptionTime: "08:00 AM",
+  ceremonyTime: "07.00 WITA", // shown on the card
+  receptionTime: "08.00 WITA",
 
   /* --- Venue --- */
   venue: {
@@ -77,18 +78,6 @@ const CONFIG = {
       photo: "gallery/blue-bg.webp",
     },
   ],
-  /* --- Gallery: replace each src with your own image URL (leave "" to keep the placeholder) --- */
-  gallery: [
-    { src: "", caption: "golden hour" },
-    { src: "", caption: "our little moments" },
-    { src: "", caption: "sunshine & you" },
-    { src: "", caption: "sweet summer" },
-    { src: "", caption: "laughing together" },
-    { src: "", caption: "coffee dates" },
-    { src: "", caption: "the way you look at me" },
-    { src: "", caption: "forever starts here" },
-  ],
-
   /* --- Music: use YOUR OWN licensed/royalty-free audio file. --- */
   audio: { src: "music/best-part.mp3", title: "[SONG TITLE]" },
 
@@ -106,7 +95,7 @@ const CONFIG = {
 Code below: you normally don't need to edit it.
 ===================================================================== */
 (function () {
-  ("use strict");
+  "use strict";
 
   /* ---------- tiny helpers ---------- */
   const $ = (s, c = document) => c.querySelector(s);
@@ -326,6 +315,27 @@ Code below: you normally don't need to edit it.
       const endDate = $("#endDate");
       if (endDate) endDate.textContent = `${p.day} ${p.month} ${p.year}`;
     }
+    // Save to Calendar (Google Calendar template link)
+    const calBtn = $("#calBtn");
+    if (calBtn) {
+      const start = new Date(CONFIG.weddingDate);
+      const end = new Date(CONFIG.eventEnd || CONFIG.weddingDate);
+      if (isNaN(start)) {
+        calBtn.hidden = true;
+      } else {
+        if (isNaN(end) || end <= start) end.setTime(start.getTime() + 5 * 3600000);
+        const utc = (d) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+        const cal = new URLSearchParams({
+          action: "TEMPLATE",
+          text: `The Wedding of ${CONFIG.bride.full} & ${CONFIG.groom.full}`,
+          dates: `${utc(start)}/${utc(end)}`,
+          ctz: CONFIG.timeZone,
+          details: `Akad Nikah: ${CONFIG.ceremonyTime}\nResepsi: ${CONFIG.receptionTime}${CONFIG.venue.mapsLink ? "\nMap: " + CONFIG.venue.mapsLink : ""}`,
+          location: `${CONFIG.venue.name}, ${CONFIG.venue.address}`,
+        });
+        calBtn.href = `https://calendar.google.com/calendar/render?${cal.toString()}`;
+      }
+    }
     // Maps link
     const q = encodeURIComponent(
       `${CONFIG.venue.name} ${CONFIG.venue.address}`,
@@ -376,111 +386,6 @@ Code below: you normally don't need to edit it.
       )
       .join("");
   }
-  /* ---------- 5. Gallery + lightbox ---------- */
-  const gallery = CONFIG.gallery.map((g, i) => ({
-    src: g.src || placeholder(i + 1, "Your photo here"),
-    caption: g.caption,
-    real: !!g.src,
-  }));
-  function renderGallery() {
-    const gGrid = $("#gGrid");
-    if (!gGrid) return;
-    const rots = [-3.5, 2, -1.5, 3, -2.5, 1.5, 3.5, -2];
-    gGrid.innerHTML = gallery
-      .map(
-        (g, i) => `
-    <button type="button" class="polaroid g-item reveal" data-i="${i}" style="--rot:${rots[i % rots.length]}deg" aria-label="Open photo ${i + 1}: ${esc(g.caption)}">
-      <span class="ph"><img src="${esc(g.src)}" alt="${esc(g.real ? g.caption : "Placeholder photo " + (i + 1))}" loading="lazy"></span>
-      <span class="cap">${esc(g.caption)}</span>
-      ${i % 3 === 0 ? '<svg class="ic stk"><use href="#sf"/></svg>' : i % 3 === 1 ? '<svg class="ic stk"><use href="#dz"/></svg>' : ""}
-    </button>`,
-      )
-      .join("");
-  }
-  function setupLightbox() {
-    const lb = $("#lightbox"),
-      img = $("#lbImg"),
-      cap = $("#lbCap"),
-      count = $("#lbCount");
-    if (!lb || !img) return;
-    let idx = 0,
-      opener = null;
-    const show = (i) => {
-      idx = (i + gallery.length) % gallery.length;
-      img.src = gallery[idx].src;
-      img.alt = gallery[idx].real
-        ? gallery[idx].caption
-        : "Placeholder photo " + (idx + 1);
-      if (cap) cap.textContent = gallery[idx].caption;
-      if (count) count.textContent = `${idx + 1} / ${gallery.length}`;
-    };
-    const open = (i, from) => {
-      opener = from;
-      show(i);
-      lb.classList.add("open");
-      document.body.style.overflow = "hidden";
-      const lbClose = $("#lbClose");
-      if (lbClose) lbClose.focus();
-    };
-    const close = () => {
-      lb.classList.remove("open");
-      document.body.style.overflow = "";
-      if (opener) opener.focus();
-    };
-    const gGrid = $("#gGrid");
-    if (gGrid) {
-      gGrid.addEventListener("click", (e) => {
-        const b = e.target.closest(".g-item");
-        if (b) open(+b.dataset.i, b);
-      });
-    }
-    const lbClose = $("#lbClose");
-    if (lbClose) lbClose.addEventListener("click", close);
-    const lbPrev = $("#lbPrev");
-    if (lbPrev) lbPrev.addEventListener("click", () => show(idx - 1));
-    const lbNext = $("#lbNext");
-    if (lbNext) lbNext.addEventListener("click", () => show(idx + 1));
-    lb.addEventListener("click", (e) => {
-      if (e.target === lb) close();
-    });
-    document.addEventListener("keydown", (e) => {
-      if (!lb.classList.contains("open")) return;
-      if (e.key === "Escape") close();
-      if (e.key === "ArrowLeft") show(idx - 1);
-      if (e.key === "ArrowRight") show(idx + 1);
-      if (e.key === "Tab") {
-        const f = $$("button", lb),
-          first = f[0],
-          last = f[f.length - 1];
-        if (e.shiftKey && document.activeElement === first) {
-          e.preventDefault();
-          if (last) last.focus();
-        } else if (!e.shiftKey && document.activeElement === last) {
-          e.preventDefault();
-          if (first) first.focus();
-        }
-      }
-    });
-    let sx = null;
-    lb.addEventListener(
-      "touchstart",
-      (e) => {
-        sx = e.touches[0].clientX;
-      },
-      { passive: true },
-    );
-    lb.addEventListener(
-      "touchend",
-      (e) => {
-        if (sx === null) return;
-        const dx = e.changedTouches[0].clientX - sx;
-        if (Math.abs(dx) > 50) show(idx + (dx < 0 ? 1 : -1));
-        sx = null;
-      },
-      { passive: true },
-    );
-  }
-
   /* ---------- 6. Word-by-word text & scroll reveals ---------- */
   function splitWords() {
     $$("[data-words], .intro-line").forEach((el) => {
@@ -599,7 +504,7 @@ Code below: you normally don't need to edit it.
     if (reduced) return;
     spawnPetals($("#introPetals"), isSmall ? 8 : 14);
     const layer = $("#ambient");
-    spawnPetals(layer, isSmall ? 8 : 14);
+    spawnPetals(layer, isSmall ? 4 : 8);
     spawnButterflies(layer);
     const loop = () => {
       spawnBee(layer);
@@ -1159,30 +1064,8 @@ Code below: you normally don't need to edit it.
       audio.pause();
     }
   });
-  /* ---------- 12. Menu, back-to-top, parallax, cursor, closing ---------- */
+  /* ---------- 12. Back-to-top, parallax, cursor, closing ---------- */
   function setupUI() {
-    const mb = $("#menuBtn"),
-      mp = $("#menuPanel");
-    if (mb && mp) {
-      const setMenu = (open) => {
-        mp.classList.toggle("open", open);
-        mb.setAttribute("aria-expanded", open);
-      };
-      mb.addEventListener("click", (e) => {
-        e.stopPropagation();
-        setMenu(!mp.classList.contains("open"));
-      });
-      mp.addEventListener("click", (e) => {
-        if (e.target.closest("a")) setMenu(false);
-      });
-      document.addEventListener("click", (e) => {
-        if (!mp.contains(e.target)) setMenu(false);
-      });
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") setMenu(false);
-      });
-    }
-
     const top = $("#toTop");
     const toTop = () =>
       window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
@@ -1349,12 +1232,10 @@ Code below: you normally don't need to edit it.
     fillClusters();
     bindText();
     renderStory();
-    renderGallery();
     splitWords();
     setupReveals();
     setupAmbient();
     setupCountdown();
-    setupLightbox();
     setupRSVP();
     setupMusic();
     setupUI();
