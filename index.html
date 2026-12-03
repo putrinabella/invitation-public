@@ -6,18 +6,16 @@
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
-    <!-- Judul tab dibuat lebih ringkas dan compact -->
     <title>Putri &amp; Yoga Wedding</title>
 
-    <!-- Favicon menggunakan gambar dari folder gallery -->
     <link rel="icon" type="image/x-icon" href="gallery/logo.ico" />
     <link rel="apple-touch-icon" href="gallery/apple-touch-icon.png" />
 
     <meta
       name="description"
-      content="A little story, a lifetime of love. You are invited to our wedding."
+      content="Like sunflowers to the sun, we turned toward each other. You are invited to our wedding."
     />
-    <meta name="theme-color" content="#FBE8A6" />
+    <meta name="theme-color" content="#1B2416" />
     <!-- Link-preview tags (WhatsApp, iMessage, etc.). og:image must be a public JPG/PNG URL, 1200x630. -->
     <meta property="og:title" content="Putri &amp; Yoga Wedding" />
     <meta
@@ -30,13 +28,14 @@
       content="https://putriandyoga.github.io/picture/preview.jpg"
     />
     <meta property="og:image:type" content="image/jpeg" />
-    <meta
-      property="og:image:alt"
-      content="Illustration of Putri and Yoga, The Wedding of Putri &amp; Yoga, 17 January 2027"
-    />
-    <meta name="twitter:card" content="summary_large_image" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="A blooming sunflower. The Wedding of Putri &amp; Yoga, 17 January 2027"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preconnect" href="https://script.google.com" crossorigin />
@@ -46,303 +45,243 @@
       crossorigin
     />
     <link
-      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:wght@400;500;700&family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Manrope:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="style.css" />
     <noscript
       ><style>
-        .reveal,
-        .w {
-          opacity: 1 !important;
-          transform: none !important;
-          translate: none !important;
-          filter: none !important;
-        }
-        .write {
-          clip-path: none !important;
-        }
-        #intro {
+        #cover {
           display: none;
         }
         body.locked {
           overflow: auto;
-          height: auto;
+        }
+        .rv {
+          opacity: 1 !important;
+          transform: none !important;
         }
       </style></noscript
     >
   </head>
 
   <body class="locked">
-    <svg
-      width="0"
-      height="0"
-      style="position: absolute"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <defs>
-        <symbol id="sf" viewBox="-50 -50 100 100"></symbol>
-        <symbol id="dz" viewBox="-50 -50 100 100"></symbol>
-        <symbol id="leaf" viewBox="0 0 40 28">
-          <path d="M0 14C9 -2 28 -2 40 14 28 30 9 30 0 14Z" fill="#A8B58A" />
-          <path
-            d="M2 14H36"
-            stroke="#68794D"
-            stroke-width="1.3"
-            stroke-linecap="round"
-            opacity=".6"
-          />
-        </symbol>
-        <symbol id="heart" viewBox="0 0 24 24">
-          <path
-            d="M12 21s-7.5-4.6-9.6-9.2C1 8.5 3 5 6.4 5c2 0 3.5 1.1 5.6 3.2C14.1 6.1 15.6 5 17.6 5 21 5 23 8.5 21.6 11.8 19.5 16.4 12 21 12 21z"
-            fill="currentColor"
-          />
-        </symbol>
-        <symbol id="star" viewBox="0 0 24 24">
-          <path
-            d="M12 2l2.9 6.6 7.1.7-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.3l7.1-.7z"
-            fill="currentColor"
-          />
-        </symbol>
-        <symbol id="pin" viewBox="0 0 24 24">
-          <path
-            d="M12 2C7.6 2 4 5.5 4 9.9 4 15.8 12 22 12 22s8-6.2 8-12.1C20 5.5 16.4 2 12 2z"
-            fill="#E9A88A"
-            stroke="#76543A"
-            stroke-width="1.4"
-            stroke-linejoin="round"
-          />
-          <circle
-            cx="12"
-            cy="10"
-            r="3.3"
-            fill="#FFF8E7"
-            stroke="#76543A"
-            stroke-width="1.2"
-          />
-        </symbol>
-        <symbol id="sunface" viewBox="-60 -60 120 120">
-          <circle r="27" fill="#F6C945" stroke="#D9A441" stroke-width="3" />
-        </symbol>
-      </defs>
-    </svg>
-
-    <!-- Ambient layer: falling petals, butterflies, bees (filled by JS) -->
-    <div class="ambient" id="ambient" aria-hidden="true"></div>
-    <div id="cursor" aria-hidden="true">
-      <svg class="ic spin" style="width: 100%"><use href="#sf" /></svg>
-    </div>
-
     <!-- =====================================================================
-     SECTION 1 — OPENING SCREEN (envelope)
+     COVER — a sunflower bud at night that blooms when the guest opens it
      ===================================================================== -->
-
-    <div id="intro" role="dialog" aria-label="Wedding invitation introduction">
-      <div class="sunbeams"></div>
-      <div class="cluster tl" data-cluster></div>
-      <div class="cluster tr" data-cluster></div>
-      <div class="cluster bl" data-cluster></div>
-      <div class="cluster br" data-cluster></div>
-      <div class="petal-layer" id="introPetals" aria-hidden="true"></div>
-
-      <div class="intro-inner">
-        <p class="intro-line l1 hand words" id="introL1">
-          Somewhere under the sunshine, two hearts found each other...
+    <div id="cover" role="dialog" aria-label="Wedding invitation cover">
+      <div class="stars" id="stars" aria-hidden="true"></div>
+      <div class="cover-in">
+        <p class="eyebrow">The Wedding of</p>
+        <div class="flower-slot cover-flower" id="coverFlower" aria-hidden="true"></div>
+        <h1 class="cover-names">
+          <span data-bind="bride.name">Putri</span>
+          <em>&amp;</em>
+          <span data-bind="groom.name">Yoga</span>
+        </h1>
+        <p class="cover-line">
+          Somewhere under the sunshine, two hearts found each other.
         </p>
-
-        <p class="intro-line l2 script words" id="introL2">
-          And now, we warmly invite you to witness our next chapter.
-        </p>
-        <button class="btn" id="openBtn" type="button">Open Invitation</button>
+        <button class="btn btn-sun" id="openBtn" type="button">
+          Open Invitation
+        </button>
       </div>
     </div>
 
+    <div class="pollen" id="pollen" aria-hidden="true"></div>
+
     <main id="main">
       <!-- =====================================================================
-     SECTION 2 — WEDDING TITLE
-     ===================================================================== -->
-      <section class="sec title" id="title">
-        <div class="float-field" id="titleFloat" aria-hidden="true"></div>
-        <div class="cluster tl px" data-cluster data-speed="-.06"></div>
-        <div class="cluster tr px" data-cluster data-speed="-.06"></div>
-        <div class="cluster bl px" data-cluster data-speed=".05"></div>
-        <div class="cluster br px" data-cluster data-speed=".05"></div>
-
-        <div class="wrap">
-          <svg class="sun" viewBox="-60 -60 120 120" aria-hidden="true">
-            <g class="sun-rays"></g>
-            <use href="#sunface" x="-60" y="-60" width="120" height="120" />
-          </svg>
-          <p class="label invited words" data-words>The Wedding of</p>
-          <h1 class="names words" data-words data-bind="bride.short">
-            [BRIDE NAME]
-          </h1>
-          <div class="amp reveal">&amp;</div>
-          <p
-            class="names words"
-            data-words
-            data-bind="groom.short"
-            style="--base: 0.5s"
-          >
-            [GROOM NAME]
+       1 · DAWN — hero
+       ===================================================================== -->
+      <section class="sec hero" id="home">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="flower-slot hero-flower" id="heroFlower" aria-hidden="true"></div>
+        <div class="hero-text">
+          <p class="eyebrow rv">The Wedding of</p>
+          <h2 class="hero-names rv">
+            <span data-bind="bride.name">Putri</span>
+            <em>&amp;</em>
+            <span data-bind="groom.name">Yoga</span>
+          </h2>
+          <p class="hero-date rv" id="heroDate">17 · 01 · 2027</p>
+          <p class="hero-quote rv">
+            “Like sunflowers to the sun,<br />
+            we turned toward each other.”
           </p>
-          <p class="tagline script words" data-words style="--base: 1s">
-            Two hearts, one beautiful forever.
-          </p>
-          <p class="scroll-hint reveal">scroll gently ↓</p>
+          <a class="scroll-cue rv" href="#couple" aria-label="Scroll down">
+            <span></span>
+          </a>
         </div>
       </section>
 
       <!-- =====================================================================
-     SECTION 3 — OUR LOVE STORY (scrapbook)
-     ===================================================================== -->
-      <section class="sec story checker" id="story">
-        <div
-          class="sticker"
-          style="top: 6%; left: 4%; width: 56px; rotate: -12deg"
-        >
-          <svg class="ic"><use href="#sf" /></svg>
-        </div>
-        <div
-          class="sticker"
-          style="bottom: 3%; right: 5%; width: 70px; rotate: 10deg"
-        >
-          <svg class="ic spin"><use href="#sf" /></svg>
-        </div>
+       2 · MORNING — the couple
+       ===================================================================== -->
+      <section class="sec couple" id="couple">
+        <div class="wrap narrow">
+          <p class="lead rv">
+            Together with our beloved families, we joyfully invite you to
+            celebrate our wedding.
+          </p>
 
-        <div class="wrap">
-          <span class="kicker reveal">How We Got Here</span>
-          <div class="timeline" id="timeline"></div>
-        </div>
-      </section>
-
-      <!-- =====================================================================
-     SECTION 4 — WEDDING ANNOUNCEMENT
-     ===================================================================== -->
-      <section class="sec scallop invite" id="invite">
-        <div class="wrap">
-          <div class="card paper reveal">
-            <div class="cluster tl sm" data-cluster></div>
-            <div class="cluster tr sm" data-cluster></div>
-            <div class="cluster bl sm" data-cluster></div>
-            <div class="cluster br sm" data-cluster></div>
-
-            <div class="card-in">
-              <p class="greet big words" data-words style="margin-top: 6px">
-                Together with our beloved families, we joyfully invite you to
-                celebrate our wedding.
-              </p>
-
-              <div class="orn">
-                <svg class="ic"><use href="#sf" /></svg>
+          <div class="pair">
+            <article class="person rv">
+              <div class="person-mark" aria-hidden="true">
+                <svg viewBox="-50 -50 100 100"><use href="#mini" x="-50" y="-50" width="100" height="100" /></svg>
               </div>
+              <h3 data-bind="bride.full">Putri Nabella</h3>
+              <p data-bind="brideParents"></p>
+            </article>
 
-              <!-- Bride Info -->
-              <div class="inv-names" data-bind="bride.full">
-                [BRIDE FULL NAME]
-              </div>
-              <div class="greet small words" data-bind="brideParents">
-                [BRIDE PARENTS]
-              </div>
+            <div class="pair-amp rv" aria-hidden="true">&amp;</div>
 
-              <div class="inv-amp">&amp;</div>
-
-              <!-- Groom Info -->
-              <div class="inv-names" data-bind="groom.full">
-                [GROOM FULL NAME]
+            <article class="person rv">
+              <div class="person-mark" aria-hidden="true">
+                <svg viewBox="-50 -50 100 100"><use href="#mini" x="-50" y="-50" width="100" height="100" /></svg>
               </div>
-              <div class="greet small words" data-bind="groomParents">
-                [GROOM PARENTS]
-              </div>
-
-              <div class="date-hero">
-                <div class="dow" id="invDow">[Day of week]</div>
-                <div class="dnum" id="invDay">00</div>
-                <div class="dmon" id="invMonYear">[Month Year]</div>
-              </div>
-              <div class="details">
-                <div class="detail-row">
-                  <div class="detail-col">
-                    <span class="label">Akad Nikah</span>
-                    <b data-bind="ceremonyTime">[CEREMONY TIME]</b>
-                  </div>
-                  <div class="detail-col">
-                    <span class="label">Resepsi</span>
-                    <b data-bind="receptionTime">[RECEPTION TIME]</b>
-                  </div>
-                </div>
-
-                <div class="detail-row venue-row">
-                  <div class="detail-col wide">
-                    <b data-bind="venue.name">[VENUE NAME]</b>
-                    <span class="addr" data-bind="venue.address"
-                      >[FULL VENUE ADDRESS]</span
-                    >
-                    <span class="addr">(Samping DHL Express) </span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="orn">
-                <svg class="ic"><use href="#heart" /></svg>
-              </div>
-              <p class="hand" style="font-size: 1.6rem; color: var(--olive)">
-                <span class="write">Love grows here.</span>
-              </p>
-            </div>
+              <h3 data-bind="groom.full">Muhammad Yoga Adha Pratama</h3>
+              <p data-bind="groomParents"></p>
+            </article>
           </div>
         </div>
       </section>
 
       <!-- =====================================================================
-     SECTION 5 — COUNTDOWN
-     ===================================================================== -->
-      <section class="sec scallop count" id="count">
-        <div class="sticker" style="top: 8%; right: 6%; width: 52px">
-          <svg class="ic spin rev"><use href="#sf" /></svg>
-        </div>
-        <div
-          class="sticker"
-          style="bottom: 6%; left: 5%; width: 44px; rotate: -10deg"
-        >
-          <svg class="ic"><use href="#dz" /></svg>
-        </div>
+       3 · DAYLIGHT — love story along a growing stem
+       ===================================================================== -->
+      <section class="sec story" id="story">
         <div class="wrap">
-          <h2 class="h2 words" data-words>Counting Down to Our Forever</h2>
-          <div class="cd-grid" id="cdGrid" role="timer" aria-live="off">
-            <div class="cd-card" style="--fd: 0s">
-              <svg class="ic spin"><use href="#sf" /></svg
-              ><span class="num" id="cdD">00</span
-              ><span class="label">Days</span>
-            </div>
-            <div class="cd-card" style="--fd: 0.5s">
-              <svg class="ic spin rev"><use href="#sf" /></svg
-              ><span class="num" id="cdH">00</span
-              ><span class="label">Hours</span>
-            </div>
-            <div class="cd-card" style="--fd: 1s">
-              <svg class="ic spin"><use href="#sf" /></svg
-              ><span class="num" id="cdM">00</span
-              ><span class="label">Minutes</span>
-            </div>
-            <div class="cd-card" style="--fd: 1.5s">
-              <svg class="ic spin rev"><use href="#sf" /></svg
-              ><span class="num" id="cdS">00</span
-              ><span class="label">Seconds</span>
-            </div>
-          </div>
-          <div class="cal-wrap reveal">
-            <a
-              class="btn"
-              id="calBtn"
-              href="#"
-              target="_blank"
-              rel="noopener"
-              >Save to Calendar</a
+          <header class="sec-head rv">
+            <p class="eyebrow">How we got here</p>
+            <h2>Turning toward<br /><em>each other</em></h2>
+          </header>
+
+          <div class="stem-wrap" id="stemWrap">
+            <svg
+              class="stem"
+              id="stem"
+              preserveAspectRatio="none"
+              aria-hidden="true"
             >
+              <path id="stemBg" class="stem-bg" />
+              <path id="stemFg" class="stem-fg" />
+            </svg>
+            <ol class="chapters" id="chapters"></ol>
           </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+       4 · NOON — the day
+       ===================================================================== -->
+      <section class="sec event" id="event">
+        <div class="wrap">
+          <header class="sec-head rv">
+            <p class="eyebrow">Save the date</p>
+            <h2>The day the sun<br /><em>shines brightest</em></h2>
+          </header>
+
+          <div class="date-big rv" aria-label="Wedding date">
+            <span class="db-dow" id="dDow">Sunday</span>
+            <span class="db-day" id="dDay">17</span>
+            <span class="db-my" id="dMonYear">January 2027</span>
+          </div>
+
+          <div class="times">
+            <article class="time-card rv">
+              <span class="tc-icon" aria-hidden="true">
+                <svg viewBox="-50 -50 100 100"><use href="#mini" x="-50" y="-50" width="100" height="100" /></svg>
+              </span>
+              <h3>Akad Nikah</h3>
+              <p class="tc-time" data-bind="ceremonyTime">07.00 WITA</p>
+            </article>
+            <article class="time-card rv">
+              <span class="tc-icon" aria-hidden="true">
+                <svg viewBox="-50 -50 100 100"><use href="#mini" x="-50" y="-50" width="100" height="100" /></svg>
+              </span>
+              <h3>Resepsi</h3>
+              <p class="tc-time" data-bind="receptionTime">08.00 WITA</p>
+            </article>
+          </div>
+
+          <article class="venue rv">
+            <div class="venue-text">
+              <p class="eyebrow">Venue</p>
+              <h3 data-bind="venue.name">Kediaman Keluarga Mempelai Wanita</h3>
+              <p data-bind="venue.address">Jl. A. Yani KM.14.400, Gang 99</p>
+              <p class="venue-note" data-bind="venue.note">
+                (Samping DHL Express)
+              </p>
+              <div class="venue-actions">
+                <a
+                  class="btn btn-sun"
+                  id="mapBtn"
+                  href="#"
+                  target="_blank"
+                  rel="noopener"
+                  >Open in Google Maps</a
+                >
+                <a
+                  class="btn btn-ghost"
+                  id="calBtn"
+                  href="#"
+                  target="_blank"
+                  rel="noopener"
+                  >Save to Calendar</a
+                >
+              </div>
+            </div>
+            <div class="venue-map" id="venueMap"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+       5 · AFTERNOON — countdown
+       ===================================================================== -->
+      <section class="sec count" id="countdown">
+        <div class="wrap">
+          <header class="sec-head light rv">
+            <p class="eyebrow">Tick tock, sunshine</p>
+            <h2>Counting down to<br /><em>our forever</em></h2>
+          </header>
+
+          <div class="rings rv" id="rings" role="timer" aria-live="off">
+            <div class="ring" data-unit="d">
+              <svg viewBox="0 0 120 120" aria-hidden="true">
+                <circle class="r-bg" cx="60" cy="60" r="52" />
+                <circle class="r-fg" cx="60" cy="60" r="52" />
+              </svg>
+              <span class="r-num" id="cdD">00</span>
+              <span class="r-lbl">Days</span>
+            </div>
+            <div class="ring" data-unit="h">
+              <svg viewBox="0 0 120 120" aria-hidden="true">
+                <circle class="r-bg" cx="60" cy="60" r="52" />
+                <circle class="r-fg" cx="60" cy="60" r="52" />
+              </svg>
+              <span class="r-num" id="cdH">00</span>
+              <span class="r-lbl">Hours</span>
+            </div>
+            <div class="ring" data-unit="m">
+              <svg viewBox="0 0 120 120" aria-hidden="true">
+                <circle class="r-bg" cx="60" cy="60" r="52" />
+                <circle class="r-fg" cx="60" cy="60" r="52" />
+              </svg>
+              <span class="r-num" id="cdM">00</span>
+              <span class="r-lbl">Minutes</span>
+            </div>
+            <div class="ring" data-unit="s">
+              <svg viewBox="0 0 120 120" aria-hidden="true">
+                <circle class="r-bg" cx="60" cy="60" r="52" />
+                <circle class="r-fg" cx="60" cy="60" r="52" />
+              </svg>
+              <span class="r-num" id="cdS">00</span>
+              <span class="r-lbl">Seconds</span>
+            </div>
+          </div>
+
           <div class="cd-done" id="cdDone" hidden>
             <h3>The day has finally come</h3>
             <p>
@@ -354,120 +293,16 @@
       </section>
 
       <!-- =====================================================================
-     SECTION 7 — LOCATION (postcard)
-     ===================================================================== -->
-      <section class="sec scallop location" id="location">
-        <div class="cluster tl sm" data-cluster></div>
-        <div class="cluster br sm" data-cluster></div>
-        <div class="wrap">
-          <span class="kicker reveal">Wish you were here</span>
-          <div class="postcard reveal">
-            <div class="pc-in paper">
-              <div class="pc-msg">
-                <h3 data-bind="venue.name">[VENUE NAME]</h3>
-                <p data-bind="venue.address">[FULL VENUE ADDRESS]</p>
-                <a
-                  class="btn"
-                  id="mapBtn"
-                  href="#"
-                  target="_blank"
-                  rel="noopener"
-                  >Let's Find the Way
-                </a>
-              </div>
-              <div class="pc-map" id="pcMap">
-                <!-- Hand-drawn map illustration. If you set CONFIG.venue.embedMap = true, a live Google Map replaces it. -->
-                <svg
-                  class="map"
-                  viewBox="0 0 320 210"
-                  role="img"
-                  aria-label="Hand-drawn map with a pin marking the venue"
-                >
-                  <rect width="320" height="210" fill="#FFF1CC" />
-                  <path
-                    d="M-10 150C50 120 90 175 150 140S260 90 330 120"
-                    fill="none"
-                    stroke="#FFFDF5"
-                    stroke-width="16"
-                    stroke-linecap="round"
-                  />
-                  <path
-                    d="M80 -10C70 50 120 80 110 140S150 200 140 230"
-                    fill="none"
-                    stroke="#FFFDF5"
-                    stroke-width="12"
-                    stroke-linecap="round"
-                  />
-                  <path
-                    d="M-10 150C50 120 90 175 150 140S260 90 330 120"
-                    fill="none"
-                    stroke="#D9A441"
-                    stroke-width="1.5"
-                    stroke-dasharray="6 6"
-                    opacity=".7"
-                  />
-                  <path
-                    d="M40 190C90 160 120 120 160 100"
-                    fill="none"
-                    stroke="#76543A"
-                    stroke-width="2.5"
-                    stroke-dasharray="2 7"
-                    stroke-linecap="round"
-                  />
-                  <g fill="#A8B58A">
-                    <circle cx="40" cy="40" r="16" />
-                    <circle cx="62" cy="52" r="11" />
-                    <circle cx="260" cy="170" r="18" />
-                    <circle cx="285" cy="150" r="11" />
-                    <circle cx="215" cy="50" r="13" />
-                  </g>
-                  <g fill="#68794D" opacity=".6">
-                    <circle cx="40" cy="40" r="7" />
-                    <circle cx="260" cy="170" r="8" />
-                  </g>
-                  <g class="pin">
-                    <use href="#pin" x="146" y="68" width="28" height="28" />
-                  </g>
-                  <ellipse
-                    cx="160"
-                    cy="102"
-                    rx="9"
-                    ry="3"
-                    fill="#76543A"
-                    opacity=".25"
-                  />
-                  <use href="#sf" x="196" y="112" width="30" height="30" />
-                  <use href="#sf" x="22" y="150" width="26" height="26" />
-                  <text
-                    x="160"
-                    y="196"
-                    text-anchor="middle"
-                    font-family="Caveat,cursive"
-                    font-size="17"
-                    font-weight="700"
-                    fill="#76543A"
-                  >
-                    X marks the spot
-                  </text>
-                </svg>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+       6 · GOLDEN HOUR — RSVP & wishes
+       ===================================================================== -->
+      <section class="sec rsvp" id="rsvp">
+        <div class="wrap narrow">
+          <header class="sec-head rv">
+            <p class="eyebrow">Kindly reply</p>
+            <h2>Will you celebrate<br /><em>with us?</em></h2>
+          </header>
 
-      <!-- =====================================================================
-     SECTION 8 — RSVP
-     ===================================================================== -->
-      <section class="sec scallop rsvp" id="rsvp">
-        <div class="cluster tr sm" data-cluster></div>
-        <div class="cluster bl sm" data-cluster></div>
-        <div class="wrap">
-          <span class="kicker reveal">Will you celebrate with us?</span>
-
-          <div class="rsvp-card reveal">
-            <span class="tape"></span>
-
+          <div class="rsvp-card rv">
             <!-- Auto-hides once CONFIG.rsvp.endpoint is set. -->
             <div class="dev-note" id="devNote">
               <b>Heads up (couple only):</b> this form is a
@@ -475,8 +310,8 @@
               until you connect a backend such as Google Sheets via Google Apps
               Script.
             </div>
+
             <form id="rsvpForm" novalidate>
-              <!-- Guest name (typed by the guest) -->
               <div class="field">
                 <label for="gName">Your name</label>
                 <input
@@ -492,40 +327,40 @@
                 <span class="err" id="errName" role="alert"></span>
               </div>
 
-              <!-- Kehadiran -->
-              <fieldset class="field" style="width: 100%">
+              <fieldset class="field">
                 <legend>Will you be there?</legend>
-                <div
-                  class="choices"
-                  style="display: flex; gap: 10px; width: 100%"
-                >
-                  <label class="choice" style="flex: 1">
+                <div class="choices">
+                  <label class="choice">
                     <input
                       type="radio"
                       name="attendance"
                       value="Joyfully Accept"
                     />
-                    <span>Joyfully Accept</span>
+                    <span
+                      ><svg viewBox="-50 -50 100 100" aria-hidden="true">
+                        <use href="#mini" x="-50" y="-50" width="100" height="100" /></svg
+                      >Joyfully Accept</span
+                    >
                   </label>
-                  <label class="choice" style="flex: 1">
+                  <label class="choice">
                     <input
                       type="radio"
                       name="attendance"
                       value="Regretfully Decline"
                     />
-                    <span>Regretfully Decline</span>
+                    <span
+                      ><svg viewBox="-50 -50 100 100" aria-hidden="true">
+                        <use href="#mini" x="-50" y="-50" width="100" height="100" /></svg
+                      >Regretfully Decline</span
+                    >
                   </label>
                 </div>
                 <span class="err" id="errAtt" role="alert"></span>
               </fieldset>
 
-              <!-- Jumlah Tamu (Full Lebar Container) -->
-              <div class="field" id="guestsField" style="width: 100%">
+              <div class="field" id="guestsField">
                 <label for="gCount">Number of guests</label>
-                <div
-                  class="stepper"
-                  style="display: flex; width: 100%; align-items: stretch"
-                >
+                <div class="stepper">
                   <button
                     type="button"
                     id="gMinus"
@@ -542,7 +377,6 @@
                     min="1"
                     max="10"
                     value="1"
-                    style="flex: 1; text-align: center"
                   />
                   <button type="button" id="gPlus" aria-label="One more guest">
                     +
@@ -550,8 +384,7 @@
                 </div>
               </div>
 
-              <!-- Wishes (required) -->
-              <div class="field" style="width: 100%">
+              <div class="field">
                 <label for="gWishes">Wishes &amp; prayers</label>
                 <textarea
                   class="input"
@@ -559,173 +392,126 @@
                   name="wishes"
                   maxlength="500"
                   placeholder="Leave us a little note"
-                  style="width: 100%"
                 ></textarea>
               </div>
 
-              <div class="form-actions" style="width: 100%">
-                <button
-                  class="btn"
-                  id="rsvpBtn"
-                  type="submit"
-                  style="width: 100%"
-                >
-                  Send My RSVP
-                </button>
-              </div>
-              <span
-                class="err"
-                id="errSend"
-                role="alert"
-                style="
-                  text-align: center;
-                  margin-top: 10px;
-                  display: block;
-                  width: 100%;
-                "
-              ></span>
+              <button class="btn btn-sun btn-block" id="rsvpBtn" type="submit">
+                Send My RSVP
+              </button>
+              <span class="err err-send" id="errSend" role="alert"></span>
             </form>
 
             <div class="rsvp-done" id="rsvpDone" hidden tabindex="-1">
-              <div class="bloom">
-                <svg class="ic"><use href="#sf" /></svg>
-              </div>
+              <div class="flower-slot done-flower" id="doneFlower" aria-hidden="true"></div>
               <h3 id="doneTitle">Thank you!</h3>
               <p id="doneText"></p>
             </div>
           </div>
 
-          <!-- KONTAINER DAFTAR RSVP / UCAPAN (UNTUK CEK KONEKSI SHEET) -->
-          <div class="rsvp-list-wrap" style="margin-top: 40px">
-            <h3
-              style="
-                text-align: center;
-                margin-bottom: 16px;
-                font-family: var(--f-display);
-                color: var(--brown);
-              "
-            >
-              Wishes from Friends &amp; Family
-            </h3>
-            <div
-              id="rsvpEntries"
-              style="
-                max-height: 400px;
-                overflow-y: auto;
-                display: flex;
-                flex-direction: column;
-                gap: 12px;
-              "
-            >
-              <p
-                style="
-                  text-align: center;
-                  color: var(--text-light);
-                  font-style: italic;
-                "
-              >
-                Loading wishes...
-              </p>
+          <div class="wishes rv">
+            <h3>Wishes from Friends &amp; Family</h3>
+            <div class="wish-list" id="rsvpEntries">
+              <p class="wish-note">Loading wishes...</p>
             </div>
           </div>
         </div>
       </section>
 
       <!-- =====================================================================
-     VIRTUAL GIFT
-     ===================================================================== -->
-      <section class="sec checker gift" id="gift">
-        <div class="cluster tl sm" data-cluster></div>
-        <div class="cluster br sm" data-cluster></div>
+       7 · LATE AFTERNOON — gifts
+       ===================================================================== -->
+      <section class="sec gift" id="gift">
         <div class="wrap">
-          <span class="h2 kicker reveal">A little note about gifts</span>
-          <p class="lead words" data-words>
-            Your presence is already the greatest gift. If you would still like
-            to give something as a token of love, here is how:
+          <header class="sec-head rv">
+            <p class="eyebrow">A little note about gifts</p>
+            <h2>Your presence is<br /><em>the greatest gift</em></h2>
+          </header>
+          <p class="lead small rv">
+            If you would still like to give something as a token of love, here
+            is how:
           </p>
 
-          <!-- Grid Kartu Rekening (Langsung ditulis di HTML) -->
-          <div class="gift-grid multi" id="giftGrid">
-            <!-- Kartu 1: Bank Transfer -->
-            <article class="gift-card reveal">
-              <div class="bank">MANDIRI</div>
-              <span class="acc">310020447523</span>
-              <div class="holder">a.n. Putri Nabella</div>
-              <button class="btn" type="button" data-copy="310020447523">
+          <div class="gift-grid" id="giftGrid">
+            <article class="bank rv">
+              <div class="bank-top">
+                <span class="bank-name">MANDIRI</span>
+                <svg class="bank-mark" viewBox="-50 -50 100 100" aria-hidden="true">
+                  <use href="#mini" x="-50" y="-50" width="100" height="100" />
+                </svg>
+              </div>
+              <span class="bank-acc">310020447523</span>
+              <span class="bank-holder">a.n. Putri Nabella</span>
+              <button class="btn btn-cream" type="button" data-copy="310020447523">
                 Copy Account Number
               </button>
             </article>
 
-            <!-- Kartu 2: Bank Transfer -->
-            <article class="gift-card reveal">
-              <div class="bank">BSI</div>
-              <span class="acc">7285928097</span>
-              <div class="holder">a.n. Muhammad Yoga Adha Pratama</div>
-              <button class="btn" type="button" data-copy="7285928097">
+            <article class="bank alt rv">
+              <div class="bank-top">
+                <span class="bank-name">BSI</span>
+                <svg class="bank-mark" viewBox="-50 -50 100 100" aria-hidden="true">
+                  <use href="#mini" x="-50" y="-50" width="100" height="100" />
+                </svg>
+              </div>
+              <span class="bank-acc">7285928097</span>
+              <span class="bank-holder">a.n. Muhammad Yoga Adha Pratama</span>
+              <button class="btn btn-cream" type="button" data-copy="7285928097">
                 Copy Account Number
               </button>
             </article>
           </div>
-
-          <p class="gift-note hand reveal"></p>
         </div>
       </section>
 
       <!-- =====================================================================
-     SECTION 9 — CLOSING SCREEN
-     ===================================================================== -->
+       8 · DUSK — closing, a field of sunflowers
+       ===================================================================== -->
       <section class="sec closing" id="closing">
-        <div class="decor">
-          <div class="sunbeams"></div>
-          <div class="float-field" id="closeFloat" aria-hidden="true"></div>
-          <div class="cluster tl" data-cluster></div>
-          <div class="cluster tr" data-cluster></div>
-          <div class="cluster bl" data-cluster></div>
-          <div class="cluster br" data-cluster></div>
-        </div>
-        <div class="wrap">
-          <p class="end1 words" data-words>And so, the journey continues.</p>
-          <p class="end-names words" data-words style="--base: 0.6s">
-            <span data-bind="bride.short">[BRIDE NAME]</span> &amp;
-            <span data-bind="groom.short">[GROOM NAME]</span>
-          </p>
-          <p class="end-date" id="endDate">[WEDDING DATE]</p>
-          <p class="end2 words" data-words style="--base: 1.2s">
+        <div class="dusk-sun" aria-hidden="true"></div>
+        <div class="wrap narrow closing-text">
+          <p class="eyebrow rv">And so, the journey continues</p>
+          <h2 class="closing-names rv">
+            <span data-bind="bride.name">Putri</span>
+            <em>&amp;</em>
+            <span data-bind="groom.name">Yoga</span>
+          </h2>
+          <p class="closing-date rv" id="endDate">17 January 2027</p>
+          <p class="closing-line rv">
             With love, patience, and a lifetime to share.
           </p>
-          <button class="btn again" id="againBtn" type="button">
+          <button class="btn btn-ghost light rv" id="againBtn" type="button">
             Back to the beginning
           </button>
-          <p class="credit"><span class="write">Made with love.</span></p>
         </div>
+        <div class="field-row" id="field" aria-hidden="true"></div>
+        <p class="credit">Made with love.</p>
       </section>
     </main>
 
+    <!-- Floating controls -->
     <button
-      class="music"
+      class="fab music"
       id="music"
       type="button"
       aria-label="Play music"
       aria-pressed="false"
     >
-      <span class="music-icon-wrap">
-        <svg id="icPlay" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M7 4.5v15l13-7.5z" />
-        </svg>
-        <svg id="icPause" viewBox="0 0 24 24" fill="currentColor" hidden>
-          <path d="M6 4h4v16H6zM14 4h4v16h-4z" />
-        </svg>
-      </span>
-      <div class="wave" aria-hidden="true">
-        <i></i><i></i><i></i><i></i><i></i>
-      </div>
+      <svg class="disc" viewBox="-50 -50 100 100" aria-hidden="true">
+        <use href="#mini" x="-50" y="-50" width="100" height="100" />
+      </svg>
+      <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+    <button class="fab to-top" id="toTop" type="button" aria-label="Back to top">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 19V5M5 12l7-7 7 7" />
+      </svg>
     </button>
     <div class="toast" id="toast" role="status"></div>
 
-    <!-- Back-to-top sunflower -->
-    <button class="to-top" id="toTop" type="button" aria-label="Back to top">
-      <svg class="ic"><use href="#sf" /></svg><span class="arrow">↑</span>
-    </button>
+    <!-- Small sunflower used as an icon (filled by script.js) -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs><symbol id="mini" viewBox="-50 -50 100 100"></symbol></defs>
+    </svg>
 
     <script src="script.js" defer></script>
   </body>
