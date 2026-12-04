@@ -15,7 +15,7 @@
       name="description"
       content="Like sunflowers to the sun, we turned toward each other. You are invited to our wedding."
     />
-    <meta name="theme-color" content="#1B2416" />
+    <meta name="theme-color" content="#BDE7FF" />
     <!-- Link-preview tags (WhatsApp, iMessage, etc.). og:image must be a public JPG/PNG URL, 1200x630. -->
     <meta property="og:title" content="Putri &amp; Yoga Wedding" />
     <meta
@@ -32,7 +32,7 @@
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="A blooming sunflower. The Wedding of Putri &amp; Yoga, 17 January 2027"
+      content="A smiling sunflower. The Wedding of Putri &amp; Yoga, 17 January 2027"
     />
     <meta name="twitter:card" content="summary_large_image" />
 
@@ -45,7 +45,7 @@
       crossorigin
     />
     <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Manrope:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&family=Pacifico&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="style.css" />
@@ -67,10 +67,11 @@
 
   <body class="locked">
     <!-- =====================================================================
-     COVER — a sunflower bud at night that blooms when the guest opens it
+     COVER — a sleepy sunflower bud that wakes up and blooms when opened
      ===================================================================== -->
     <div id="cover" role="dialog" aria-label="Wedding invitation cover">
-      <div class="stars" id="stars" aria-hidden="true"></div>
+      <div class="sky" data-clouds="5" aria-hidden="true"></div>
+      <div class="hill" aria-hidden="true"></div>
       <div class="cover-in">
         <p class="eyebrow">The Wedding of</p>
         <div class="flower-slot cover-flower" id="coverFlower" aria-hidden="true"></div>
@@ -92,10 +93,12 @@
 
     <main id="main">
       <!-- =====================================================================
-       1 · DAWN — hero
+       1 · MORNING SKY — hero
        ===================================================================== -->
       <section class="sec hero" id="home">
         <div class="hero-glow" aria-hidden="true"></div>
+        <div class="sky" data-clouds="4" aria-hidden="true"></div>
+        <div class="bees" data-bees="2" aria-hidden="true"></div>
         <div class="flower-slot hero-flower" id="heroFlower" aria-hidden="true"></div>
         <div class="hero-text">
           <p class="eyebrow rv">The Wedding of</p>
@@ -241,6 +244,7 @@
        5 · AFTERNOON — countdown
        ===================================================================== -->
       <section class="sec count" id="countdown">
+        <div class="sky" data-clouds="4" aria-hidden="true"></div>
         <div class="wrap">
           <header class="sec-head light rv">
             <p class="eyebrow">Tick tock, sunshine</p>
@@ -464,10 +468,12 @@
       </section>
 
       <!-- =====================================================================
-       8 · DUSK — closing, a field of sunflowers
+       8 · SUNNY AFTERNOON — closing, a field of smiling sunflowers
        ===================================================================== -->
       <section class="sec closing" id="closing">
-        <div class="dusk-sun" aria-hidden="true"></div>
+        <div class="sunny" aria-hidden="true"><i></i></div>
+        <div class="sky" data-clouds="4" aria-hidden="true"></div>
+        <div class="bees" data-bees="2" aria-hidden="true"></div>
         <div class="wrap narrow closing-text">
           <p class="eyebrow rv">And so, the journey continues</p>
           <h2 class="closing-names rv">

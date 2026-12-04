@@ -121,54 +121,52 @@ Code below: you normally don't need to edit it.
      Seeds follow the golden-angle spiral; petals come in Fibonacci counts
      (21 front, 34 back). Returns an SVG string. */
   let sfId = 0;
+  const FACE = {
+    sleepy: `<g class="sleepy" stroke="#4A2C18" stroke-width="2.6" fill="none" stroke-linecap="round"><path d="M-17 -2Q-12 3 -7 -2"/><path d="M7 -2Q12 3 17 -2"/><path d="M-4 9Q0 12 4 9"/></g>`,
+    awake: `<g class="awake"><g class="blink"><ellipse cx="-12" cy="-3" rx="4.3" ry="5.2" fill="#3B2416"/><ellipse cx="12" cy="-3" rx="4.3" ry="5.2" fill="#3B2416"/></g><circle cx="-10.4" cy="-5.2" r="1.6" fill="#fff"/><circle cx="13.6" cy="-5.2" r="1.6" fill="#fff"/><path d="M-7 7Q0 16 7 7" stroke="#3B2416" stroke-width="2.8" fill="none" stroke-linecap="round"/></g>`,
+    blush: `<g class="blush" fill="#FF8FAB" fill-opacity=".8"><ellipse cx="-21" cy="7" rx="5.6" ry="3.5"/><ellipse cx="21" cy="7" rx="5.6" ry="3.5"/></g>`,
+  };
   function sunflower(opts) {
-    const o = Object.assign(
-      { seeds: 220, sepals: true, spin: false, label: "" },
-      opts,
-    );
+    const o = Object.assign({ seeds: 120, sepals: true, bob: false }, opts);
     const id = "sf" + ++sfId;
     const R = 34; // disc radius in a -100..100 box
-    const petal =
-      "M0 -29C11 -42 13 -66 0 -86C-13 -66 -11 -42 0 -29Z";
-    const petalBack =
-      "M0 -29C12 -44 15 -70 0 -92C-15 -70 -12 -44 0 -29Z";
-    const sepal = "M0 -26C7 -36 7 -46 0 -56C-7 -46 -7 -36 0 -26Z";
+    const petal = "M0 -30C15 -40 17 -66 0 -82C-17 -66 -15 -40 0 -30Z";
+    const petalBack = "M0 -30C16 -42 19 -70 0 -88C-19 -70 -16 -42 0 -30Z";
+    const sepal = "M0 -26C9 -36 9 -48 0 -58C-9 -48 -9 -36 0 -26Z";
     let s = `<svg class="sf" viewBox="-100 -100 200 200" aria-hidden="true">
       <defs>
         <linearGradient id="${id}pf" x1="0" y1="1" x2="0" y2="0">
-          <stop offset="0" stop-color="#E08A1E"/><stop offset=".35" stop-color="#FFB627"/><stop offset="1" stop-color="#FFD45C"/>
+          <stop offset="0" stop-color="#FFC21A"/><stop offset="1" stop-color="#FFE680"/>
         </linearGradient>
         <linearGradient id="${id}pb" x1="0" y1="1" x2="0" y2="0">
-          <stop offset="0" stop-color="#B8581B"/><stop offset="1" stop-color="#F0A21E"/>
+          <stop offset="0" stop-color="#FF9F1C"/><stop offset="1" stop-color="#FFC93C"/>
         </linearGradient>
-        <radialGradient id="${id}dc">
-          <stop offset="0" stop-color="#6B5A1E"/><stop offset=".45" stop-color="#4A2E1C"/><stop offset="1" stop-color="#2E1C12"/>
+        <radialGradient id="${id}dc" cx=".45" cy=".4">
+          <stop offset="0" stop-color="#D6995A"/><stop offset="1" stop-color="#9A6233"/>
         </radialGradient>
-      </defs><g class="${o.spin ? "sf-rot" : ""}">`;
+      </defs><g class="${o.bob ? "sf-bob" : ""}">`;
     if (o.sepals) {
-      s += `<g fill="#5F7A3A">`;
+      s += `<g fill="#6DBE45">`;
       for (let i = 0; i < 13; i++)
         s += `<path d="${sepal}" transform="rotate(${(i * 360) / 13 + 7})"/>`;
       s += `</g>`;
     }
     s += `<g fill="url(#${id}pb)">`;
-    for (let i = 0; i < 34; i++)
-      s += `<g class="pt" transform="rotate(${(i * 360) / 34 + 5})"><path d="${petalBack}" style="--d:${(0.55 + i * 0.018).toFixed(3)}s"/></g>`;
-    s += `</g><g fill="url(#${id}pf)">`;
     for (let i = 0; i < 21; i++)
-      s += `<g class="pt" transform="rotate(${(i * 360) / 21})"><path d="${petal}" style="--d:${(0.8 + i * 0.025).toFixed(3)}s"/></g>`;
-    s += `</g><circle r="${R + 1.5}" fill="url(#${id}dc)"/><g>`;
+      s += `<g class="pt" transform="rotate(${(i * 360) / 21 + 8})"><path d="${petalBack}" style="--d:${(0.45 + i * 0.022).toFixed(3)}s"/></g>`;
+    s += `</g><g fill="url(#${id}pf)">`;
+    for (let i = 0; i < 13; i++)
+      s += `<g class="pt" transform="rotate(${(i * 360) / 13})"><path d="${petal}" style="--d:${(0.7 + i * 0.035).toFixed(3)}s"/></g>`;
+    s += `</g><circle r="${R + 1.5}" fill="url(#${id}dc)"/><g fill="#7A4A2A" fill-opacity=".35">`;
+    // Seeds still follow the golden-angle spiral, softly, behind the face
     const N = o.seeds;
     for (let i = 1; i <= N; i++) {
       const t = i / N;
-      const r = R * 0.94 * Math.sqrt(t);
+      const r = R * 0.93 * Math.sqrt(t);
       const a = i * GOLDEN;
-      const sz = (0.55 + 1.25 * Math.sqrt(t)) * (220 / Math.max(N, 60)) ** 0.5;
-      const col =
-        t < 0.12 ? "#9C8A35" : t < 0.3 ? "#7A5A22" : i % 3 ? "#3A2414" : "#5A3A1E";
-      s += `<circle class="sd" cx="${(r * Math.cos(a)).toFixed(2)}" cy="${(r * Math.sin(a)).toFixed(2)}" r="${sz.toFixed(2)}" fill="${col}" style="--d:${(t * 0.9).toFixed(3)}s"/>`;
+      s += `<circle class="sd" cx="${(r * Math.cos(a)).toFixed(2)}" cy="${(r * Math.sin(a)).toFixed(2)}" r="${(0.7 + 1.1 * Math.sqrt(t)).toFixed(2)}" style="--d:${(t * 0.7).toFixed(3)}s"/>`;
     }
-    s += `</g></g></svg>`;
+    s += `</g>${FACE.blush}${FACE.sleepy}${FACE.awake}</g></svg>`;
     return s;
   }
   function plant(slot, opts) {
@@ -183,19 +181,16 @@ Code below: you normally don't need to edit it.
   function buildMini() {
     const sym = $("#mini");
     if (!sym) return;
-    let s = `<g fill="#E08A1E">`;
+    let s = `<g fill="#FF9F1C">`;
     for (let i = 0; i < 13; i++)
-      s += `<path d="M0 -18C7 -26 8 -38 0 -48C-8 -38 -7 -26 0 -18Z" transform="rotate(${(i * 360) / 13 + 14})"/>`;
-    s += `</g><g fill="#FFC93C">`;
+      s += `<path d="M0 -18C9 -26 10 -38 0 -48C-10 -38 -9 -26 0 -18Z" transform="rotate(${(i * 360) / 13 + 14})"/>`;
+    s += `</g><g fill="#FFD23F">`;
     for (let i = 0; i < 13; i++)
-      s += `<path d="M0 -18C6 -25 7 -36 0 -45C-7 -36 -6 -25 0 -18Z" transform="rotate(${(i * 360) / 13})"/>`;
-    s += `</g><circle r="19" fill="#4A2E1C"/>`;
-    for (let i = 1; i <= 34; i++) {
-      const t = i / 34,
-        r = 17 * Math.sqrt(t),
-        a = i * GOLDEN;
-      s += `<circle cx="${(r * Math.cos(a)).toFixed(2)}" cy="${(r * Math.sin(a)).toFixed(2)}" r="${(0.9 + t).toFixed(2)}" fill="${t < 0.25 ? "#9C8A35" : "#2E1C12"}"/>`;
-    }
+      s += `<path d="M0 -18C8 -25 9 -36 0 -45C-9 -36 -8 -25 0 -18Z" transform="rotate(${(i * 360) / 13})"/>`;
+    s += `</g><circle r="20" fill="#B47A45"/>
+      <g fill="#FF8FAB" fill-opacity=".85"><ellipse cx="-12.5" cy="5" rx="3.6" ry="2.3"/><ellipse cx="12.5" cy="5" rx="3.6" ry="2.3"/></g>
+      <g fill="#3B2416"><ellipse cx="-7" cy="-2" rx="2.6" ry="3.1"/><ellipse cx="7" cy="-2" rx="2.6" ry="3.1"/></g>
+      <path d="M-4.5 5Q0 10 4.5 5" stroke="#3B2416" stroke-width="2" fill="none" stroke-linecap="round"/>`;
     sym.innerHTML = s;
   }
 
@@ -378,33 +373,48 @@ Code below: you normally don't need to edit it.
     });
   }
 
-  /* ---------- 5. Ambient: stars, pollen, sunflower field ---------- */
-  function spawnStars() {
-    const box = $("#stars");
-    if (!box) return;
-    const n = isSmall ? 45 : 80;
-    let html = "";
-    for (let i = 0; i < n; i++) {
-      const s = rand(1, 2.6).toFixed(1);
-      html += `<i style="left:${rand(0, 100).toFixed(1)}%;top:${rand(0, 70).toFixed(1)}%;width:${s}px;height:${s}px;--t:${rand(2.5, 6).toFixed(1)}s;--d:${-rand(0, 6).toFixed(1)}s"></i>`;
-    }
-    box.innerHTML = html;
+  /* ---------- 5. Ambient: clouds, bees, floating hearts, sunflower field ---------- */
+  function spawnClouds() {
+    $$(".sky[data-clouds]").forEach((sky) => {
+      const n = +sky.dataset.clouds || 3;
+      let html = "";
+      for (let i = 0; i < n; i++) {
+        const dur = rand(55, 95);
+        html += `<span class="cloud" style="top:${rand(4, 46).toFixed(1)}%;--w:${rand(80, 170).toFixed(0)}px;--o:${rand(0.75, 1).toFixed(2)};--dur:${dur.toFixed(0)}s;--delay:${(-rand(0, dur)).toFixed(1)}s"></span>`;
+      }
+      sky.innerHTML = html;
+    });
   }
+  const BEE = `<svg viewBox="0 0 48 36"><g class="wing" fill="#fff" fill-opacity=".9" stroke="#BFE3F5" stroke-width="1"><ellipse cx="20" cy="9" rx="7" ry="9" transform="rotate(-20 20 9)"/><ellipse cx="29" cy="9" rx="7" ry="9" transform="rotate(20 29 9)"/></g><ellipse cx="24" cy="22" rx="15" ry="11" fill="#FFD23F" stroke="#5A3E2B" stroke-width="2"/><path d="M19 12v20M27 11.5v21" stroke="#5A3E2B" stroke-width="4"/><circle cx="35" cy="20" r="1.8" fill="#3B2416"/><ellipse cx="34" cy="25" rx="2.2" ry="1.3" fill="#FF8FAB"/><path d="M9 22l-4 1.5" stroke="#5A3E2B" stroke-width="2" stroke-linecap="round"/></svg>`;
+  function spawnBees() {
+    if (reduced) return;
+    $$(".bees[data-bees]").forEach((box) => {
+      const n = +box.dataset.bees || 1;
+      let html = "";
+      for (let i = 0; i < n; i++) {
+        const dur = rand(16, 26);
+        html += `<div class="bee" style="--top:${rand(10, 60).toFixed(0)}%;--dur:${dur.toFixed(1)}s;--delay:${(-rand(0, dur)).toFixed(1)}s"><div class="bee-in">${BEE}</div></div>`;
+      }
+      box.innerHTML = html;
+    });
+  }
+  const HEART = `<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.2C1 8.5 3 5 6.4 5c2 0 3.5 1.1 5.6 3.2C14.1 6.1 15.6 5 17.6 5 21 5 23 8.5 21.6 11.8 19.5 16.4 12 21 12 21z"/></svg>`;
   function spawnPollen() {
     const box = $("#pollen");
     if (!box || reduced) return;
-    const n = isSmall ? 9 : 16;
+    const n = isSmall ? 8 : 14;
+    const cols = ["#FF8FAB", "#FFD23F", "#FFB3C6", "#FFC21A"];
     let html = "";
     for (let i = 0; i < n; i++)
-      html += `<i style="left:${rand(0, 100).toFixed(1)}%;--s:${rand(3, 7).toFixed(1)}px;--dur:${rand(16, 30).toFixed(1)}s;--delay:${-rand(0, 30).toFixed(1)}s;--dx:${rand(-60, 60).toFixed(0)}px"></i>`;
+      html += `<i style="left:${rand(0, 100).toFixed(1)}%;--s:${rand(10, 18).toFixed(0)}px;--c:${cols[i % cols.length]};--dur:${rand(18, 32).toFixed(1)}s;--delay:${-rand(0, 32).toFixed(1)}s;--dx:${rand(-60, 60).toFixed(0)}px">${HEART}</i>`;
     box.innerHTML = html;
   }
   function plantField() {
     const field = $("#field");
     if (!field) return;
     const rows = [
-      { n: isSmall ? 7 : 13, size: [34, 52], stem: [60, 120], dim: 0.55, z: 1 },
-      { n: isSmall ? 6 : 10, size: [52, 80], stem: [50, 110], dim: 1, z: 2 },
+      { n: isSmall ? 7 : 13, size: [36, 54], stem: [70, 130], dim: 0.92, z: 1 },
+      { n: isSmall ? 6 : 10, size: [56, 84], stem: [40, 90], dim: 1, z: 2 },
     ];
     let html = "";
     rows.forEach((row) => {
@@ -413,14 +423,14 @@ Code below: you normally don't need to edit it.
         const w = rand(row.size[0], row.size[1]);
         const stem = rand(row.stem[0], row.stem[1]);
         const H = 100 + stem;
-        const tilt = ((50 - x) * 0.35).toFixed(1); // every flower faces the setting sun
+        const tilt = ((x - 20) * 0.1).toFixed(1); // every flower leans toward the sun (top right)
         const ly = H * 0.62,
           ry = H * 0.42;
         html += `<div class="stalk" style="left:${x.toFixed(1)}%;width:${w.toFixed(0)}px;margin-left:${(-w / 2).toFixed(0)}px;z-index:${row.z};filter:brightness(${row.dim});--sw:${rand(4.5, 8).toFixed(1)}s;--sd:${-rand(0, 8).toFixed(1)}s">
           <svg viewBox="0 0 100 ${H.toFixed(0)}">
-            <path d="M50 ${H.toFixed(0)}C45 ${(H * 0.7).toFixed(0)} 56 ${(H * 0.4).toFixed(0)} 50 80" stroke="#2A3420" stroke-width="6" fill="none"/>
-            <path d="M50 ${ly.toFixed(0)}C66 ${(ly - 22).toFixed(0)} 88 ${(ly - 18).toFixed(0)} 98 ${(ly - 6).toFixed(0)}C82 ${(ly + 6).toFixed(0)} 66 ${(ly + 6).toFixed(0)} 50 ${ly.toFixed(0)}Z" fill="#33401F"/>
-            <path d="M50 ${ry.toFixed(0)}C34 ${(ry - 22).toFixed(0)} 12 ${(ry - 18).toFixed(0)} 2 ${(ry - 6).toFixed(0)}C18 ${(ry + 6).toFixed(0)} 34 ${(ry + 6).toFixed(0)} 50 ${ry.toFixed(0)}Z" fill="#3E4A2B"/>
+            <path d="M50 ${H.toFixed(0)}C45 ${(H * 0.7).toFixed(0)} 56 ${(H * 0.4).toFixed(0)} 50 80" stroke="#4FA83A" stroke-width="7" stroke-linecap="round" fill="none"/>
+            <path d="M50 ${ly.toFixed(0)}C66 ${(ly - 22).toFixed(0)} 88 ${(ly - 18).toFixed(0)} 98 ${(ly - 6).toFixed(0)}C82 ${(ly + 6).toFixed(0)} 66 ${(ly + 6).toFixed(0)} 50 ${ly.toFixed(0)}Z" fill="#6DBE45"/>
+            <path d="M50 ${ry.toFixed(0)}C34 ${(ry - 22).toFixed(0)} 12 ${(ry - 18).toFixed(0)} 2 ${(ry - 6).toFixed(0)}C18 ${(ry + 6).toFixed(0)} 34 ${(ry + 6).toFixed(0)} 50 ${ry.toFixed(0)}Z" fill="#5BB03C"/>
             <use href="#mini" x="0" y="0" width="100" height="100" transform="rotate(${tilt} 50 50)"/>
           </svg></div>`;
       }
@@ -433,7 +443,7 @@ Code below: you normally don't need to edit it.
     if (reduced) return;
     for (let i = 0; i < n; i++) {
       const p = document.createElement("span");
-      p.className = "petal-burst";
+      p.className = "petal-burst" + (i % 3 === 0 ? " pink" : "");
       p.style.left = x + "px";
       p.style.top = y + "px";
       document.body.appendChild(p);
@@ -465,12 +475,8 @@ Code below: you normally don't need to edit it.
   function setupCover() {
     const cover = $("#cover"),
       btn = $("#openBtn");
-    const coverSf = plant("#coverFlower", { seeds: isSmall ? 160 : 220 });
-    const heroSf = plant("#heroFlower", {
-      seeds: isSmall ? 240 : 340,
-      sepals: true,
-      spin: !reduced,
-    });
+    const coverSf = plant("#coverFlower", { seeds: 110 });
+    const heroSf = plant("#heroFlower", { seeds: 140, bob: !reduced });
     if (!cover || !btn) {
       bloom(heroSf);
       return;
@@ -881,7 +887,7 @@ Code below: you normally don't need to edit it.
   function watchRsvpDone() {
     const done = $("#rsvpDone");
     if (!done || !("MutationObserver" in window)) return;
-    const sf = plant("#doneFlower", { seeds: 90, sepals: false });
+    const sf = plant("#doneFlower", { seeds: 80, sepals: false });
     new MutationObserver(() => {
       if (!done.hidden) requestAnimationFrame(() => bloom(sf));
     }).observe(done, { attributes: true, attributeFilter: ["hidden"] });
@@ -1077,7 +1083,8 @@ Code below: you normally don't need to edit it.
     buildMini();
     bindText();
     renderStory();
-    spawnStars();
+    spawnClouds();
+    spawnBees();
     plantField();
     setupReveals();
     setupCover();
